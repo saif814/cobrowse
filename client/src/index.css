@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-canvas text-ink font-sans antialiased; font-size: 14px; }
+  :focus-visible { outline: 2px solid #3aa37f; outline-offset: 2px; }
+  ::selection { background: #cfe6dc; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded border px-4 h-9 text-[13px] font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-ink border-ink text-white hover:bg-black; }
+  .btn-secondary { @apply btn border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-white; }
+  .btn-danger { @apply btn border-danger/40 bg-transparent text-danger hover:bg-danger/5; }
+  .btn-dark { @apply btn border-white/15 bg-transparent text-white/90 hover:bg-white/10; }
+  .btn-dark-danger { @apply btn border-red-400/30 bg-transparent text-red-300 hover:bg-red-500/10; }
+  .btn-icon { @apply inline-flex items-center justify-center h-8 w-8 rounded text-muted hover:bg-sunken hover:text-ink disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed; }
+  .btn-icon-dark { @apply inline-flex items-center justify-center h-8 w-8 rounded text-white/60 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white/60 disabled:cursor-not-allowed; }
+  .field { @apply h-9 w-full rounded border border-line bg-white px-3 text-[14px] placeholder:text-muted/70 focus:border-ink focus:outline-none; }
+  .field-dark { @apply h-9 w-full rounded border border-white/10 bg-night px-3 font-mono text-[13px] text-white placeholder:text-white/35 focus:border-white/40 focus:outline-none; }
+  .label { @apply mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-muted; }
+}
